@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(233, 30, 99, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(233, 30, 99, 0.6), 0 0 80px rgba(233, 30, 99, 0.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes stampIn {
+  0% { transform: translate(-50%, -50%) scale(4) rotate(-15deg); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(0.9) rotate(-15deg); opacity: 1; }
+  80% { transform: translate(-50%, -50%) scale(1.05) rotate(-15deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(-15deg); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px) scaleY(0.95); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes fieldHighlight {
+  0% { background-color: rgba(233, 30, 99, 0.12); }
+  100% { background-color: transparent; }
+}
+
+@keyframes splashFade {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+@keyframes splashPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes seatReveal {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* removed unused borderGlow */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e91e63 #fdfbf7;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: #fdfbf7;
+}
+*::-webkit-scrollbar-thumb {
+  background: #e91e63;
+  border-radius: 10px;
+}
+
+body {
+  background: #fdfbf7;
+  color: #e91e63;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #e91e63;
+  color: #fdfbf7;
+}
+
+.font-anton { font-family: 'Anton', sans-serif; }
+.font-bebas { font-family: 'Bebas Neue', sans-serif; }
+.font-brush { font-family: 'Dancing Script', cursive; }
+.font-marker { font-family: 'Permanent Marker', cursive; }
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, #e91e63, #f48fb1, #e91e63, #f48fb1);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.animate-ticker { animation: ticker 20s linear infinite; }
+.animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+.animate-stampIn { animation: stampIn 0.6s ease-out forwards; }
+.animate-slideDown { animation: slideDown 0.25s ease-out forwards; }
+.animate-fieldHighlight { animation: fieldHighlight 1.2s ease-out forwards; }
+.animate-seatReveal { animation: seatReveal 0.4s ease-out forwards; }
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.halftone-bg {
+  background-image: radial-gradient(circle, #e91e63 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.04;
+}
+
+.ticket-tear {
+  background-image: radial-gradient(circle at 0px 50%, transparent 8px, #e91e63 8px, #e91e63 9px, transparent 9px);
+  background-size: 20px 20px;
+  background-position: 0 -10px;
+}
+
+.barcode {
+  display: flex;
+  gap: 1px;
+  align-items: end;
+  height: 40px;
+}
+.barcode span {
+  display: block;
+  background: #e91e63;
+  height: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+select {
+  background: transparent;
+  border: 2px solid #f48fb1;
+  color: #e91e63;
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+input:focus, select:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+input::placeholder {
+  color: #f48fb1;
+  opacity: 0.7;
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 10000;
+  animation: confetti-fall 3s ease-in forwards;
+}
+
+/* Autofill dropdown styling */
+.autofill-dropdown {
+  animation: slideDown 0.2s ease-out forwards;
+  transform-origin: top center;
+}
+
+.autofill-option {
+  transition: background 0.15s ease;
+}
+.autofill-option:hover {
+  background: #fce4ec;
+}
+
+/* Field flash on autofill */
+.field-filled {
+  animation: fieldHighlight 1.2s ease-out forwards;
+}
+
+/* Splash screen */
+.splash-screen {
+  animation: splashFade 2.5s ease-in-out forwards;
+}
+.splash-logo {
+  animation: splashPulse 1s ease-in-out infinite;
+}
+.splash-dot {
+  animation: dotPulse 0.6s ease-in-out infinite;
+}
+.splash-dot:nth-child(2) { animation-delay: 0.15s; }
+.splash-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Fine print styling handled inline */
+
+/* Step transition */
+.step-enter {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* QR code pattern */
+.qr-pattern {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1px;
+  width: 56px;
+  height: 56px;
+}
+.qr-pattern span {
+  background: #e91e63;
+  border-radius: 1px;
+}
+
+/* Ticket hover lift */
+.ticket-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.ticket-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(233, 30, 99, 0.15);
+}
